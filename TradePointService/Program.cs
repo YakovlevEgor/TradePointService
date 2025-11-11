@@ -1,9 +1,26 @@
+using Application.Service;
+using Domain.Models;
+using Infrastructure.Database;
+using Infrastructure.Database.Repository;
 using Microsoft.AspNetCore.Authentication.Negotiate;
-
+using Microsoft.EntityFrameworkCore;
+using NLog;
+using NLog.Web;
+using TradePointLibrary.Models;
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+#region Соединение с базой данных
+//Для создания миграций cd Infrastructure, dotnet ef migrations add Init --startup-project ../TradePointService/
+builder.Services.AddDbContext<TradePointContext>(options => options.UseNpgsql(builder.Configuration
+    .GetConnectionString("DefaultConnection")));
+#endregion
+#region Сервисы
+#region Логгирование
+var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetCurrentClassLogger();
+logger.Debug("Init TradePointService");
+builder.Logging.ClearProviders();
+builder.Host.UseNLog();
+#endregion
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
@@ -18,6 +35,9 @@ builder.Services.AddAuthorization(options =>
     options.FallbackPolicy = options.DefaultPolicy;
 });
 
+builder.Services.AddTransient<TradePointRepository>();
+builder.Services.AddSingleton<JSONService>();
+#endregion
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
