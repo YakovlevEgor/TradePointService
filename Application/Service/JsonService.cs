@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Application.Service
 {
-    public class JSONService
+    public class JSONService : ISerializeDeserialize
     {
         private readonly ILogger<JSONService> logger;
         static readonly JsonSerializerSettings _jsonSettings = new()

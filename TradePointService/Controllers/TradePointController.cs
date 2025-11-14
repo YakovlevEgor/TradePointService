@@ -12,8 +12,8 @@ namespace TradePointService.Controllers
     public class TradePointController : Controller
     {
         private ARepo<ALegalEntity> tradePointRepo;
-        private JSONService jsonService;
-        public TradePointController(TradePointRepository tradePointRepo, JSONService jsonService)
+        private ISerializeDeserialize jsonService;
+        public TradePointController(ARepo<ALegalEntity> tradePointRepo, ISerializeDeserialize jsonService)
         {
             this.tradePointRepo = tradePointRepo;
             this.jsonService = jsonService;

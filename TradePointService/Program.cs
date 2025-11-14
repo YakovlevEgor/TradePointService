@@ -35,8 +35,8 @@ builder.Services.AddAuthorization(options =>
     options.FallbackPolicy = options.DefaultPolicy;
 });
 
-builder.Services.AddTransient<TradePointRepository>();
-builder.Services.AddSingleton<JSONService>();
+builder.Services.AddTransient<ARepo<ALegalEntity>, TradePointRepository>();
+builder.Services.AddSingleton<ISerializeDeserialize, JSONService>();
 #endregion
 var app = builder.Build();
 

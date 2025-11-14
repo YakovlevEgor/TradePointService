@@ -14,6 +14,10 @@ namespace Infrastructure.Database.Repository
         public TradePointRepository(TradePointContext context) : base(context)
         {
         }
+        public override async Task<ALegalEntity> GetAsync(Guid id)
+        {
+            return await table.Include(tp => tp.TradePoints).FirstAsync(tp => tp.Id == id);
+        }
         public override async Task<IEnumerable<ALegalEntity>> GetAsync()
         {
             return await table.Include(tp => tp.TradePoints).ToListAsync();
