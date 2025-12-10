@@ -56,35 +56,35 @@ namespace Infrastructure.Database
                     .ValueGeneratedOnAddOrUpdate()
                     .HasColumnType("timestamp without time zone")
                     .HasDefaultValueSql("NOW()");
-                b.HasOne(x => x.LegalEntity)
-                 .WithMany(x => x.TradePoints)
-                 .HasForeignKey(x => x.LegalId)
-                 .OnDelete(DeleteBehavior.Cascade);
+                b.HasMany(x => x.LegalEntity)
+                 .WithMany(x => x.TradePoints);
+                 //.HasForeignKey(x => x.LegalId)
+                 //.OnDelete(DeleteBehavior.Cascade);
             });
-
-            // Создаем тестовые данные
-            var testIpId = Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f");
-            var tradePointId = Guid.Parse("7a7cac43-47bc-4672-8037-6213b8f9fff7");
-
-            // Сначала добавляем ИП БЕЗ TradePoints
             modelBuilder.Entity<ИП>().HasData(
-                new ИП
+                new
                 {
-                    Id = testIpId,
+                    Id = Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"),
                     INN = "333777222111",
                     LegalAddress = "Улица Пушкина дом Кукушкина",
-                    Name = "ИП Пупкин",
+                    Name = "ИП Пупкин"
                 }
             );
 
             modelBuilder.Entity<TradePoint>().HasData(
-                new TradePoint
+                new
                 {
-                    Id = tradePointId,
-                    LegalId = testIpId,
+                    Id = Guid.Parse("7a7cac43-47bc-4672-8037-6213b8f9fff7"),
                     Address = "Улица Пушкина дом Кукушкина офис 1",
                 }
             );
+
+            modelBuilder.Entity("ALegalEntityTradePoint").HasData(
+                new
+                {
+                    LegalEntityId = Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"),
+                    LegalId = Guid.Parse("7a7cac43-47bc-4672-8037-6213b8f9fff7")
+                });
         }
     }
 }

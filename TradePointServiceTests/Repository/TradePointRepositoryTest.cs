@@ -3,7 +3,7 @@ using Domain.Models;
 using Infrastructure.Database;
 using Infrastructure.Database.Repository;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
+using NLog;
 using Moq;
 using System;
 using System.Collections.Generic;
@@ -48,31 +48,16 @@ namespace TradePointServiceTests.Repository
 
             return context;
         }
-        private class TestTradePointContext : TradePointContext
-        {
-            public TestTradePointContext(DbContextOptions<TradePointContext> options) : base(options)
-            {
-            }
-
-            protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-            {
-                if (!optionsBuilder.IsConfigured)
-                {
-                    optionsBuilder.UseInMemoryDatabase(Guid.NewGuid().ToString());
-                }
-            }
-        }
-
         [Fact]
         public async Task ReturnTestResultIsEqualsWithTestTradePoint()
         {
             // Arrange
             using var context = CreateInMemoryContext();
-            var mockLogger = new Mock<ILogger<JSONService>>();
+            var mockLogger = new Mock<ILogger>();
 
-            var jsonService = new JSONService(mockLogger.Object);
+            var jsonService = new JSONService();
 
-            var repository = new TradePointRepository(context);
+            var repository = new CounterpartyRepository(context);
 
             // Act
             var result = await repository.GetAsync(Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"));

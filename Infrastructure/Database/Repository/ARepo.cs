@@ -17,18 +17,35 @@ namespace Infrastructure.Database.Repository
             this.context = context;
             this.table = this.context.Set<T>();
         }
-        public virtual Task<T> CreateAsync(T entity)
+        public async virtual Task<T> CreateAsync(T entity)
         {
-            if (entity is not null)
+            try
             {
-                table.AddAsync(entity);
-                context.SaveChangesAsync();
-                return Task.FromResult(entity);
-            }
-            else
+                if (entity is not null)
+                {
+                    await table.AddAsync(entity);
+                    await context.SaveChangesAsync();
+                    return entity;
+                }
+                else
+                {
+                    throw new ArgumentNullException(nameof(entity), "Entity cannot be null");
+                }
+            } catch (Exception ex)
             {
-                throw new ArgumentNullException(nameof(entity), "Entity cannot be null");
+                throw new Exception(ex.InnerException.StackTrace);
             }
+        }
+        public async Task<IEnumerable<T>> CreateAsync(IEnumerable<T> entity)
+        {
+            if (entity is not null && entity.Count() > 0)
+            {
+                foreach (var item in entity)
+                {
+                    await CreateAsync(item);
+                }
+            }
+            return entity;
         }
 
         public virtual Task<bool> DeleteAsync(Guid id)

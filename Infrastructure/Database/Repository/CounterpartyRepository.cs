@@ -9,10 +9,15 @@ using TradePointLibrary.Models;
 
 namespace Infrastructure.Database.Repository
 {
-    public class TradePointRepository : ARepo<ALegalEntity>
+    public class CounterpartyRepository : ARepo<ALegalEntity>
     {
-        public TradePointRepository(TradePointContext context) : base(context)
+        public CounterpartyRepository(TradePointContext context) : base(context)
         {
+        }
+        public override Task<ALegalEntity> CreateAsync(ALegalEntity entity)
+        {
+            entity.INN = entity.CheckInn(entity.INN);
+            return base.CreateAsync(entity);
         }
         public override async Task<ALegalEntity> GetAsync(Guid id)
         {

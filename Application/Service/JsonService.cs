@@ -1,26 +1,26 @@
-﻿using Newtonsoft.Json;
+﻿using Microsoft.Extensions.Options;
+using Newtonsoft.Json;
 using NLog;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Logging;
 
 namespace Application.Service
 {
     public class JSONService : ISerializeDeserialize
     {
-        private readonly ILogger<JSONService> logger;
+        private readonly ILogger logger;
         static readonly JsonSerializerSettings _jsonSettings = new()
         {
             ReferenceLoopHandling = ReferenceLoopHandling.Ignore,
             Formatting = Formatting.Indented
         };
-        public JSONService(ILogger<JSONService> logger)
+        public JSONService()
         {
-            this.logger = logger;
-            this.logger.LogDebug($"{nameof(JSONService)} init");
+            this.logger = LogManager.GetCurrentClassLogger();
+            this.logger.Debug($"{nameof(JSONService)} init");
         }
         public string Serialize(object input)
         {
@@ -30,12 +30,11 @@ namespace Application.Service
             }
             catch (Exception e)
             {
-                logger.LogError($@"Результат получен но
+                logger.Error($@"Результат получен но
 		при формировании json произошло:{e.Message}/{e.GetBaseException().Message}");
                 return null;
             }
         }
-
         public T Deserialize<T>(string input)
         {
             try
@@ -44,7 +43,7 @@ namespace Application.Service
             }
             catch (Exception e)
             {
-                logger.LogError($@"Результат получен но
+                logger.Error($@"Результат получен но
 		при формировании json произошло:{e.Message}/{e.GetBaseException().Message}");
                 return default;
             }
