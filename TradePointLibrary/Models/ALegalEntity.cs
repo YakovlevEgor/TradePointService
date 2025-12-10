@@ -22,7 +22,7 @@ namespace TradePointLibrary.Models
         public string Name { get; set; }
         public abstract string INN {  get; set; }
         public string LegalAddress { get; set; }
-        public IEnumerable<TradePoint> TradePoints { get; set; }
+        public ICollection<TradePoint> TradePoints { get; set; }
         public abstract string CheckInn (string inn);
     }
 }

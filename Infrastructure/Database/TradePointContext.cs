@@ -1,4 +1,5 @@
 ﻿using Domain.Models;
+using Infrastructure.Database.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using System;
@@ -43,6 +44,9 @@ namespace Infrastructure.Database
                     .HasDefaultValueSql("NOW()"); 
                 b.HasIndex(x => x.Id).IsUnique();
                 b.HasKey(x => x.Id);
+                b.HasMany(x => x.TradePoints)
+                 .WithMany(t => t.LegalEntities);
+                
             });
 
             modelBuilder.Entity<TradePoint>(b =>
@@ -56,10 +60,6 @@ namespace Infrastructure.Database
                     .ValueGeneratedOnAddOrUpdate()
                     .HasColumnType("timestamp without time zone")
                     .HasDefaultValueSql("NOW()");
-                b.HasMany(x => x.LegalEntity)
-                 .WithMany(x => x.TradePoints);
-                 //.HasForeignKey(x => x.LegalId)
-                 //.OnDelete(DeleteBehavior.Cascade);
             });
             modelBuilder.Entity<ИП>().HasData(
                 new
@@ -67,7 +67,8 @@ namespace Infrastructure.Database
                     Id = Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"),
                     INN = "333777222111",
                     LegalAddress = "Улица Пушкина дом Кукушкина",
-                    Name = "ИП Пупкин"
+                    Name = "ИП Пупкин",
+                    TradePointIds = new List<Guid> { Guid.Parse("7a7cac43-47bc-4672-8037-6213b8f9fff7") }
                 }
             );
 
@@ -79,12 +80,15 @@ namespace Infrastructure.Database
                 }
             );
 
-            modelBuilder.Entity("ALegalEntityTradePoint").HasData(
-                new
-                {
-                    LegalEntityId = Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"),
-                    LegalId = Guid.Parse("7a7cac43-47bc-4672-8037-6213b8f9fff7")
-                });
+            //modelBuilder.Entity<ALegalTowardsTradePoint>( b =>  
+            //{
+            //    b.HasData(
+            //    new
+            //    {
+            //        LegalEntityId = Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"),
+            //        TradePointId = Guid.Parse("7a7cac43-47bc-4672-8037-6213b8f9fff7")
+            //    });
+            //});
         }
     }
 }

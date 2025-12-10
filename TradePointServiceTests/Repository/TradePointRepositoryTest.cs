@@ -38,7 +38,6 @@ namespace TradePointServiceTests.Repository
                 {
                     Id = Guid.Parse("7a7cac43-47bc-4672-8037-6213b8f9fff7"),
                     Address = "Улица Пушкина дом Кукушкина офис 1",
-                    LegalId = Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f")
                 };
 
                 context.ИП.Add(testIp);

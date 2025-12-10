@@ -12,12 +12,8 @@ namespace Domain.Models
 {
     public class TradePoint : AEntity
     {
-        [Required]
-        public List<Guid> LegalId { get; set; }
         public string Address { get; set; }
-        [ForeignKey("LegalId")]
         [JsonIgnore]
-        public virtual List<ALegalEntity> LegalEntity { get; set; }
-
+        public virtual ICollection<ALegalEntity> LegalEntities { get; set; }
     }
 }
