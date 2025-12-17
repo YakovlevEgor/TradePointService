@@ -57,6 +57,9 @@ namespace Infrastructure.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasDefaultValueSql("NOW()");
 
+                    b.Property<string>("InternalId")
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
                     b.ToTable("TradePoints");
@@ -87,6 +90,9 @@ namespace Infrastructure.Migrations
 
                     b.Property<string>("INN")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("InternalId")
                         .HasColumnType("text");
 
                     b.Property<string>("LegalAddress")

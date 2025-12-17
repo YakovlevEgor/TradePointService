@@ -19,6 +19,7 @@ namespace TradePointLibrary.Models
     public abstract class ALegalEntity : AEntity, InnChecker
     {
         public Guid Id { get; set; }
+        public string? InternalId { get; set; }
         public string Name { get; set; }
         public abstract string INN {  get; set; }
         public string LegalAddress { get; set; }

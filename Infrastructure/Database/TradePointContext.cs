@@ -1,5 +1,4 @@
 ﻿using Domain.Models;
-using Infrastructure.Database.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using System;
@@ -45,7 +44,7 @@ namespace Infrastructure.Database
                 b.HasIndex(x => x.Id).IsUnique();
                 b.HasKey(x => x.Id);
                 b.HasMany(x => x.TradePoints)
-                 .WithMany(t => t.LegalEntities);
+                 .WithMany(t => t.LegalEntities);  
                 
             });
 
@@ -79,16 +78,6 @@ namespace Infrastructure.Database
                     Address = "Улица Пушкина дом Кукушкина офис 1",
                 }
             );
-
-            //modelBuilder.Entity<ALegalTowardsTradePoint>( b =>  
-            //{
-            //    b.HasData(
-            //    new
-            //    {
-            //        LegalEntityId = Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"),
-            //        TradePointId = Guid.Parse("7a7cac43-47bc-4672-8037-6213b8f9fff7")
-            //    });
-            //});
         }
     }
 }

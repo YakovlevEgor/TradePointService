@@ -13,6 +13,7 @@ namespace Domain.Models
     public class TradePoint : AEntity
     {
         public string Address { get; set; }
+        public string? InternalId { get; set; }
         [JsonIgnore]
         public virtual ICollection<ALegalEntity> LegalEntities { get; set; }
     }

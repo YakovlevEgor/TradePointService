@@ -31,20 +31,13 @@ namespace Infrastructure.Advantage.Services
             List<ALegalEntity> legalEntities = new List<ALegalEntity>();
             foreach (var pp in _tradePoints.Where(x => x.Inn.Trim().Length == 12))
             {
-                if (pp.Notes.Contains("Г"))
-                    legalEntities.Add(ParseLegalEntity(pp, _tradePoints.Where(x => x.PP_UR == pp.Id).ToList()));
-                else legalEntities.Add(ParseLegalEntity(pp));
+                legalEntities.Add(ParseLegalEntity(pp, _tradePoints.Where(x => x.PP_UR == pp.Id).ToList()));
+            }
+            foreach(var pp in  _tradePoints.Where(x => x.Inn.Trim().Length == 10 || x.Notes.Contains("Г")))
+            {
+
             }
             return legalEntities;
-        }
-        private ALegalEntity ParseLegalEntity(PP legal)
-        {
-            return new ИП()
-            {
-                INN = legal.Inn.Trim(),
-                Name = legal.Name.TrimEnd(),
-                LegalAddress = legal.LegalAddress.TrimEnd()
-            };
         }
         private ALegalEntity ParseLegalEntity(PP legal, List<PP> tradePoints)
         {
@@ -52,8 +45,10 @@ namespace Infrastructure.Advantage.Services
             {
                 INN = legal.Inn.Trim(),
                 Name = legal.Name.TrimEnd(),
+                InternalId = legal.Id.TrimStart(),
                 LegalAddress = legal.LegalAddress.TrimEnd(),
-                TradePoints = ParseTradePoint(tradePoints)
+                TradePoints = tradePoints.Count > 0 ? ParseTradePoint(tradePoints) :
+                new List<TradePoint>() { new TradePoint () { Address = legal.Address.TrimEnd() } }
             };
         }
         private List<TradePoint> ParseTradePoint(List<PP> tp)
