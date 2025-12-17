@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Infrastructure.Migrations
 {
     [DbContext(typeof(TradePointContext))]
-    [Migration("20251210103828_GuidsOnlyTradePoints")]
-    partial class GuidsOnlyTradePoints
+    [Migration("20251217131355_InternailIdIsUnique")]
+    partial class InternailIdIsUnique
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -38,6 +38,13 @@ namespace Infrastructure.Migrations
                     b.HasIndex("TradePointsId");
 
                     b.ToTable("ALegalEntityTradePoint");
+
+                    b.HasData(
+                        new
+                        {
+                            LegalEntitiesId = new Guid("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"),
+                            TradePointsId = new Guid("7a7cac43-47bc-4672-8037-6213b8f9fff7")
+                        });
                 });
 
             modelBuilder.Entity("Domain.Models.TradePoint", b =>
@@ -59,6 +66,9 @@ namespace Infrastructure.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("timestamp without time zone")
                         .HasDefaultValueSql("NOW()");
+
+                    b.Property<string>("InternalId")
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -90,6 +100,9 @@ namespace Infrastructure.Migrations
 
                     b.Property<string>("INN")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("InternalId")
                         .HasColumnType("text");
 
                     b.Property<string>("LegalAddress")

@@ -17,7 +17,7 @@ namespace Infrastructure.Database
         public DbSet<TradePoint> TradePoints { get; set; }
         public TradePointContext(DbContextOptions<TradePointContext> options) : base(options)
         {
-            Database.EnsureCreated();
+            // Убрали EnsureCreated() - используем миграции
         }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -43,9 +43,6 @@ namespace Infrastructure.Database
                     .HasDefaultValueSql("NOW()"); 
                 b.HasIndex(x => x.Id).IsUnique();
                 b.HasKey(x => x.Id);
-                b.HasMany(x => x.TradePoints)
-                 .WithMany(t => t.LegalEntities);  
-                
             });
 
             modelBuilder.Entity<TradePoint>(b =>
@@ -66,8 +63,7 @@ namespace Infrastructure.Database
                     Id = Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"),
                     INN = "333777222111",
                     LegalAddress = "Улица Пушкина дом Кукушкина",
-                    Name = "ИП Пупкин",
-                    TradePointIds = new List<Guid> { Guid.Parse("7a7cac43-47bc-4672-8037-6213b8f9fff7") }
+                    Name = "ИП Пупкин"
                 }
             );
 
@@ -75,9 +71,17 @@ namespace Infrastructure.Database
                 new
                 {
                     Id = Guid.Parse("7a7cac43-47bc-4672-8037-6213b8f9fff7"),
-                    Address = "Улица Пушкина дом Кукушкина офис 1",
+                    Address = "Улица Пушкина дом Кукушкина офис 1"
                 }
             );
+
+            // Seed связи many-to-many через join-таблицу
+            modelBuilder.Entity<ALegalEntity>()
+                .HasMany(e => e.TradePoints)
+                .WithMany(e => e.LegalEntities)
+                .UsingEntity(j => j.HasData(
+                    new { TradePointsId = Guid.Parse("7a7cac43-47bc-4672-8037-6213b8f9fff7"), LegalEntitiesId = Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f") }
+                ));
         }
     }
 }
