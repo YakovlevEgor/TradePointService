@@ -21,4 +21,8 @@
     <ProjectReference Include="..\TradePointLibrary\Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Database\Models\" />
+  </ItemGroup>
+
 </Project>

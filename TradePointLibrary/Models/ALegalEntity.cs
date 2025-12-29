@@ -18,11 +18,22 @@ namespace TradePointLibrary.Models
     [JsonDerivedType(typeof(ИП), typeDiscriminator: nameof(ИП))]
     public abstract class ALegalEntity : AEntity, InnChecker
     {
+        public ALegalEntity()
+        {
+        }
+        public ALegalEntity(string name, string inn, string legalAddress, string internalId, ICollection<TradePoint> tradePoints)
+        {
+            Name = name;
+            INN = CheckInn(inn);
+            LegalAddress = legalAddress;
+            InternalId = internalId;
+            TradePoints = tradePoints;
+        }
         public Guid Id { get; set; }
-        public string? InternalId { get; set; }
         public string Name { get; set; }
         public abstract string INN {  get; set; }
         public string LegalAddress { get; set; }
+        [NotMapped]
         public ICollection<TradePoint> TradePoints { get; set; }
         public abstract string CheckInn (string inn);
     }

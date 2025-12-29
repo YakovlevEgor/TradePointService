@@ -13,14 +13,17 @@ namespace TradePointService.Controllers
     [Route("api/[controller]")]
     public class CounterpartyController : Controller
     {
-        private ARepo<ALegalEntity> tradePointRepo;
+        private ARepo<ALegalEntity> _legalRepo;
+        private ARepo<TradePoint> _tradePointRepo;
         private ISerializeDeserialize jsonService;
         private NLog.ILogger logger; 
-        public CounterpartyController(ARepo<ALegalEntity> tradePointRepo, ISerializeDeserialize jsonService)
+        public CounterpartyController(ARepo<ALegalEntity> legalRepo,
+            ARepo<TradePoint> tradePointRepo,ISerializeDeserialize jsonService)
         {
             this.logger = LogManager.GetCurrentClassLogger();
             this.logger.Debug($"{nameof(CounterpartyController)} init");
-            this.tradePointRepo = tradePointRepo;
+            this._legalRepo = legalRepo;
+            this._tradePointRepo = tradePointRepo;
             this.jsonService = jsonService;
         }
         [HttpGet]
@@ -29,7 +32,7 @@ namespace TradePointService.Controllers
         {
             try
             {
-                var counterparty = await tradePointRepo.GetAsync(id);
+                var counterparty = await _legalRepo.GetAsync(id);
                 return Ok(jsonService.Serialize(counterparty));
             }
             catch (Exception ex)
@@ -44,7 +47,7 @@ namespace TradePointService.Controllers
         {
             try
             {
-                var tradePoints = await tradePointRepo.GetAsync();
+                var tradePoints = await _legalRepo.GetAsync();
                 return Ok(jsonService.Serialize(tradePoints));
             }
             catch (Exception ex)
@@ -58,7 +61,7 @@ namespace TradePointService.Controllers
         {
             try
             {
-                var result = await tradePointRepo.CreateAsync(legalEntity);
+                var result = await _legalRepo.CreateAsync(legalEntity);
                 return Ok(jsonService.Serialize(result));
             }
             catch (Exception ex)
@@ -72,9 +75,9 @@ namespace TradePointService.Controllers
         {
             try
             {
-                ParserAdvModel parserAdvModel = new();
+                ParserAdvModel parserAdvModel = new(_legalRepo, _tradePointRepo);
                 var models = parserAdvModel.LegalEntities;
-                await tradePointRepo.CreateAsync(models);
+                await _legalRepo.CreateAsync(models);
                 return Ok(jsonService.Serialize(models));
             } catch (Exception ex)
             {

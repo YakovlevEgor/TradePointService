@@ -56,7 +56,8 @@ namespace TradePointServiceTests.Repository
 
             var jsonService = new JSONService();
 
-            var repository = new CounterpartyRepository(context);
+            var tradePointRepository = new TradePointRepository(context);
+            var repository = new CounterpartyRepository(context, tradePointRepository);
 
             // Act
             var result = await repository.GetAsync(Guid.Parse("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"));
@@ -67,7 +68,6 @@ namespace TradePointServiceTests.Repository
             Assert.NotNull(result.TradePoints);
             Assert.Single(result.TradePoints);
         }
-
         [Fact]
         public void SimpleTest_ShouldPass()
         {

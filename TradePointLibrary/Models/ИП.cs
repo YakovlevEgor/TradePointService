@@ -6,12 +6,16 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using TradePointLibrary.Models;
 
 namespace Domain.Models
 {
     public class ИП : ALegalEntity
     {
+        public ИП() : base() { }
+        public ИП(string name, string inn, string legalAddress, string internalId, ICollection<TradePoint> tradePoints) : 
+            base (name, inn, legalAddress, internalId, tradePoints) { }
         [StringLength(12, ErrorMessage = "У физического лица может быть только 12 символов")]
         [Required]
         public override string INN { get; set; }
@@ -35,7 +39,9 @@ namespace Domain.Models
                 }
                 int result1 = summ1 % 11 == 10 ? 0 : summ1 % 11;
                 int result2 = summ2 % 11 == 10 ? 0 : summ2 % 11;
-                return result1 == (int)Char.GetNumericValue(chars[11]) && result2 == (int)Char.GetNumericValue(chars[10]) ? inn : throw new ArgumentException("Неправильно указан ИНН физического лица");
+                return result1 == (int)Char.GetNumericValue(chars[11]) && result2 == (int)Char.GetNumericValue(chars[10]) ? inn
+                    : null;//throw new ArgumentException($"Неправильно указан ИНН физического лица у {this.Name}. " +
+                    //$"Id :{this.InternalId}");
             }
             else
             {               

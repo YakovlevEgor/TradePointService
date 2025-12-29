@@ -27,9 +27,8 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
-builder.Services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
-   .AddNegotiate();
+//builder.Services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
+//   .AddNegotiate();
 
 //builder.Services.AddAuthorization(options =>
 //{
@@ -37,6 +36,7 @@ builder.Services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
 //    options.FallbackPolicy = options.DefaultPolicy;
 //});
 builder.Services.AddTransient<ARepo<ALegalEntity>, CounterpartyRepository>();
+builder.Services.AddTransient<ARepo<TradePoint>, TradePointRepository>();
 builder.Services.AddTransient<ISerializeDeserialize, JSONService>();
 
 #endregion

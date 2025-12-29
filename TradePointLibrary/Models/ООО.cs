@@ -11,6 +11,13 @@ namespace Domain.Models
 {
     public class ООО : ALegalEntity
     {
+        public ООО() : base() { }
+        public ООО(string name, string inn, string legalAddress, string internalId, string kpp, ICollection<TradePoint> tradePoints) : 
+            base (name, inn, legalAddress, internalId, tradePoints)
+        {
+            KPP = kpp;
+        }
+
         [StringLength(10, ErrorMessage = "У юридического лица может быть только 10 символов")]
         public override string INN { get; set; }
         [StringLength(9, ErrorMessage = "У юридического лица может быть только 9 символов")]
@@ -28,11 +35,15 @@ namespace Domain.Models
                     summ += coefficients[i] * (int)Char.GetNumericValue(chars[i]);
                 }
                 int result = summ % 11 == 10 ? 0 : summ % 11;
-                return result == (int)Char.GetNumericValue(chars[9]) ? inn : throw new ArgumentException("Неправильно указан ИНН юридического лица");
+                return result == (int)Char.GetNumericValue(chars[9]) ? inn
+                    : null;//throw new ArgumentException($"Неправильно указан ИНН юридического лица у {this.Name}." +
+                    //$"Id :{this.InternalId}");
             }
             else
             {
-                throw new ArgumentException("У юридического лица может быть только 10 символов");
+                return null;
+                //throw new ArgumentException($"У юридического лица может быть только 10 символов " +
+                //    $"у {this.Name}. Id :{this.InternalId}");
             }
         }
     }

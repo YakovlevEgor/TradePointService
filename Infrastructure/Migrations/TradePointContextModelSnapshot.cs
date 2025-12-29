@@ -22,25 +22,35 @@ namespace Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("ALegalEntityTradePoint", b =>
+            modelBuilder.Entity("Domain.Models.ALegalEntityTradePoint", b =>
                 {
-                    b.Property<Guid>("LegalEntitiesId")
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("TradePointsId")
+                    b.Property<Guid>("ALegalId")
                         .HasColumnType("uuid");
 
-                    b.HasKey("LegalEntitiesId", "TradePointsId");
+                    b.Property<Guid>("TradePointId")
+                        .HasColumnType("uuid");
 
-                    b.HasIndex("TradePointsId");
+                    b.HasKey("Id");
 
-                    b.ToTable("ALegalEntityTradePoint");
+                    b.HasIndex("Id")
+                        .IsUnique();
+
+                    b.HasIndex("TradePointId");
+
+                    b.HasIndex("ALegalId", "TradePointId");
+
+                    b.ToTable("ALegalEntityTradePoint", (string)null);
 
                     b.HasData(
                         new
                         {
-                            LegalEntitiesId = new Guid("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"),
-                            TradePointsId = new Guid("7a7cac43-47bc-4672-8037-6213b8f9fff7")
+                            Id = new Guid("75ded6aa-4383-4ca7-b64c-3f9d7dfed597"),
+                            ALegalId = new Guid("0be51c33-cdf3-43cf-9d80-2e1cc9b0677f"),
+                            TradePointId = new Guid("7a7cac43-47bc-4672-8037-6213b8f9fff7")
                         });
                 });
 
@@ -155,19 +165,23 @@ namespace Infrastructure.Migrations
                     b.HasDiscriminator().HasValue("ООО");
                 });
 
-            modelBuilder.Entity("ALegalEntityTradePoint", b =>
+            modelBuilder.Entity("Domain.Models.ALegalEntityTradePoint", b =>
                 {
-                    b.HasOne("TradePointLibrary.Models.ALegalEntity", null)
+                    b.HasOne("TradePointLibrary.Models.ALegalEntity", "ALegal")
                         .WithMany()
-                        .HasForeignKey("LegalEntitiesId")
+                        .HasForeignKey("ALegalId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.Models.TradePoint", null)
+                    b.HasOne("Domain.Models.TradePoint", "TradePoint")
                         .WithMany()
-                        .HasForeignKey("TradePointsId")
+                        .HasForeignKey("TradePointId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("ALegal");
+
+                    b.Navigation("TradePoint");
                 });
 #pragma warning restore 612, 618
         }
