@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Infrastru
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application.csproj", "{3F4818BB-D980-435B-AC79-6A9ABE8AEFC0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TradePointServiceTests", "TradePointServiceTests\TradePointServiceTests.csproj", "{D376AC11-60CB-4717-BAB7-D30C425C9EA9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{3F4818BB-D980-435B-AC79-6A9ABE8AEFC0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3F4818BB-D980-435B-AC79-6A9ABE8AEFC0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3F4818BB-D980-435B-AC79-6A9ABE8AEFC0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D376AC11-60CB-4717-BAB7-D30C425C9EA9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D376AC11-60CB-4717-BAB7-D30C425C9EA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D376AC11-60CB-4717-BAB7-D30C425C9EA9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D376AC11-60CB-4717-BAB7-D30C425C9EA9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

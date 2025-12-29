@@ -5,18 +5,17 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using TradePointLibrary.Models;
 
 namespace Infrastructure.Database.Repository
 {
-    public class TradePointRepository : ARepo<ALegalEntity>
+    public class TradePointRepository : ARepo<TradePoint>
     {
         public TradePointRepository(TradePointContext context) : base(context)
         {
         }
-        public override async Task<IEnumerable<ALegalEntity>> GetAsync()
+        public override TradePoint? GetByInternalId(string k_pp)
         {
-            return await table.Include(tp => tp.TradePoints).ToListAsync();
+            return table.FirstOrDefault(x => x.InternalId == k_pp.TrimStart());
         }
     }
 }

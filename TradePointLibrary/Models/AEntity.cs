@@ -23,5 +23,7 @@ namespace Domain.Models
         public DateTime CreatedAt { get => createdAt; set => createdAt = DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Utc); }
         [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         public DateTime EditAt { get => editAt; set => editAt = DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Utc); }
+        public string? InternalId { get; set; }
+
     }
 }

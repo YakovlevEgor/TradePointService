@@ -6,17 +6,19 @@ using Microsoft.AspNetCore.Authentication.Negotiate;
 using Microsoft.EntityFrameworkCore;
 using NLog;
 using NLog.Web;
+using Newtonsoft.Json;
+using NLog.Extensions.Logging;
 using TradePointLibrary.Models;
 var builder = WebApplication.CreateBuilder(args);
 
-#region Соединение с базой данных
-//Для создания миграций cd Infrastructure, dotnet ef migrations add Init --startup-project ../TradePointService/
+#region РџРѕРґРєР»СЋС‡РµРЅРёРµ Рє Р±Рґ
+//пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ cd Infrastructure, dotnet ef migrations add Init --startup-project ../TradePointService/
 builder.Services.AddDbContext<TradePointContext>(options => options.UseNpgsql(builder.Configuration
     .GetConnectionString("DefaultConnection")));
 #endregion
-#region Сервисы
-#region Логгирование
-var logger = NLog.LogManager.Setup().LoadConfigurationFromAppSettings().GetCurrentClassLogger();
+#region РЎРµСЂРІРёСЃС‹
+#region Р›РѕРіРіРµСЂ
+var logger = LogManager.Setup().LoadConfigurationFromAppSettings().GetCurrentClassLogger();
 logger.Debug("Init TradePointService");
 builder.Logging.ClearProviders();
 builder.Host.UseNLog();
@@ -25,18 +27,18 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+//builder.Services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
+//   .AddNegotiate();
 
-builder.Services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
-   .AddNegotiate();
+//builder.Services.AddAuthorization(options =>
+//{
+//    // By default, all incoming requests will be authorized according to the default policy.
+//    options.FallbackPolicy = options.DefaultPolicy;
+//});
+builder.Services.AddTransient<ARepo<ALegalEntity>, CounterpartyRepository>();
+builder.Services.AddTransient<ARepo<TradePoint>, TradePointRepository>();
+builder.Services.AddTransient<ISerializeDeserialize, JSONService>();
 
-builder.Services.AddAuthorization(options =>
-{
-    // By default, all incoming requests will be authorized according to the default policy.
-    options.FallbackPolicy = options.DefaultPolicy;
-});
-
-builder.Services.AddTransient<TradePointRepository>();
-builder.Services.AddSingleton<JSONService>();
 #endregion
 var app = builder.Build();
 
@@ -47,7 +49,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseAuthorization();
+//app.UseAuthorization();
 
 app.MapControllers();
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
@@ -11,11 +12,10 @@ namespace Domain.Models
 {
     public class TradePoint : AEntity
     {
-        public Guid LegalId { get; set; }
         public string Address { get; set; }
-        [ForeignKey("LegalId")]
         [JsonIgnore]
-        public virtual ALegalEntity LegalEntity { get; set; }
+        [NotMapped]
+        public virtual ICollection<ALegalEntity> LegalEntities { get; set; }
 
     }
 }

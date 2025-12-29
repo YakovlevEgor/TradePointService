@@ -5,10 +5,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TradePointLibrary.Models;
 
 namespace Infrastructure.Database.Repository
 {
-    public abstract class ARepo<T> : ICrudable<T> where T : AEntity
+    public abstract class ARepo<T> : IAsyncCrudable<T>, IInternalClient<T> where T : AEntity
     {
         protected DbSet<T> table;
         protected readonly DbContext context;
@@ -17,18 +18,36 @@ namespace Infrastructure.Database.Repository
             this.context = context;
             this.table = this.context.Set<T>();
         }
-        public virtual Task<T> CreateAsync(T entity)
+        public async virtual Task<bool> CreateAsync(T entity)
         {
-            if (entity is not null)
+            try
             {
-                table.AddAsync(entity);
-                context.SaveChangesAsync();
-                return Task.FromResult(entity);
-            }
-            else
+                if (entity is not null)
+                {
+                    await table.AddAsync(entity);
+                    await context.SaveChangesAsync();
+                    return true;
+                }
+                else       
+                {
+                    //throw new ArgumentNullException(nameof(entity), "Entity cannot be null");
+                    return false;
+                }
+            } catch (Exception ex)
             {
-                throw new ArgumentNullException(nameof(entity), "Entity cannot be null");
+                throw new Exception(ex.InnerException.StackTrace);
             }
+        }
+        public async Task<IEnumerable<T>> CreateAsync(IEnumerable<T> entity)
+        {
+            if (entity is not null && entity.Count() > 0)
+            {
+                foreach (var item in entity.OrderBy(x => x.InternalId))
+                {
+                    await CreateAsync(item);
+                }
+            }
+            return entity;
         }
 
         public virtual Task<bool> DeleteAsync(Guid id)
@@ -45,7 +64,6 @@ namespace Infrastructure.Database.Repository
                 return Task.FromResult(false);
             }
         }
-
         public virtual Task<T> GetAsync(Guid id)
         {
            return table.FirstAsync(x => x.Id == id);
@@ -68,6 +86,14 @@ namespace Infrastructure.Database.Repository
             {
                 throw new ArgumentNullException(nameof(entity), "Entity cannot be null");
             }
+        }
+        public virtual async Task<T>? GetByInternalIdAsync(string k_pp)
+        {
+            return await table.FirstOrDefaultAsync(x => x.InternalId == k_pp.TrimStart());
+        }
+        public virtual T? GetByInternalId(string k_pp)
+        {
+            return table.FirstOrDefault(x => x.InternalId == k_pp.TrimStart());
         }
     }
 }
